@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GadgetonGaming</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #ff0000;
+      --dark: #0f0f0f;
+      --card: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #f1f1f1;
+      --muted: #aaaaaa;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a0000 0%, #0f0f0f 50%, #0a0a1a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,0,0,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .channel-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid var(--red);
+      margin: 0 auto 18px;
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+    .channel-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 span { color: var(--red); }
+    .hero p.tagline {
+      color: var(--muted);
+      margin: 10px auto 0;
+      max-width: 500px;
+      font-size: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--red); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+    .subscribe-btn {
+      display: inline-block;
+      margin-top: 28px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 32px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      transition: transform 0.15s, background 0.15s;
+      position: relative;
+      z-index: 1;
+    }
+    .subscribe-btn:hover { background: #cc0000; transform: scale(1.04); }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(15,15,15,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 14px 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    nav a:hover, nav a.active { color: var(--text); border-bottom-color: var(--red); }
+
+    /* SECTIONS */
+    .section { padding: 48px 20px; max-width: 1100px; margin: 0 auto; }
+    .section h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* VIDEO GRID */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .video-card {
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .video-card:hover { transform: translateY(-4px); border-color: #444; }
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #111;
+      overflow: hidden;
+    }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .play-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      background: rgba(0,0,0,0.4);
+      transition: opacity 0.2s;
+    }
+    .play-icon svg { width: 52px; height: 52px; }
+    .video-card:hover .play-icon { opacity: 1; }
+    .video-info { padding: 14px; }
+    .video-info h3 { font-size: 0.9rem; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
+    .video-meta { font-size: 0.78rem; color: var(--muted); }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .about-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; color: var(--red); }
+    .about-card p, .about-card li { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+    .about-card ul { padding-left: 18px; }
+
+    /* SOCIAL LINKS */
+    .social-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .social-link:hover { border-color: var(--red); background: #1f0000; }
+    .social-link svg { width: 18px; height: 18px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer a { color: var(--red); text-decoration: none; }
+
+    /* LOADING */
+    .loading {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px;
+      font-size: 0.9rem;
+    }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--red);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 500px) {
+      .hero h1 { font-size: 1.8rem; }
+      nav a { padding: 12px 14px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero" id="home">
+  <div class="channel-avatar">
+    <img src="https://yt3.googleusercontent.com/ytc/AIdro_kOcH8QkMjZHzU3O4hK0UhJgKGJHBqMj5X5V7KKBHq4XA=s176-c-k-c0x00ffffff-no-rj"
+         onerror="this.style.display='none'; this.parentElement.innerHTML='🎮';"
+         alt="GadgetonGaming Avatar"/>
+  </div>
+  <h1>Gadgeton<span>Gaming</span></h1>
+  <p class="tagline">Gaming content, reviews & more — join the community!</p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num" id="sub-count">—</div>
+      <div class="stat-label">Subscribers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="video-count">—</div>
+      <div class="stat-label">Videos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="view-count">—</div>
+      <div class="stat-label">Total Views</div>
+    </div>
+  </div>
+
+  <a href="https://www.youtube.com/@gadgetongaming?sub_confirmation=1"
+     target="_blank" rel="noopener" class="subscribe-btn">
+    ▶ Subscribe on YouTube
+  </a>
+</div>
+
+<nav>
+  <a class="active" onclick="scrollTo('videos-section')">Videos</a>
+  <a onclick="scrollTo('about-section')">About</a>
+  <a onclick="scrollTo('links-section')">Links</a>
+</nav>
+
+<div class="section" id="videos-section">
+  <h2>🎮 Latest Videos</h2>
+  <div class="video-grid" id="video-grid">
+    <div class="loading">
+      <div class="spinner"></div>
+      Loading videos…
+    </div>
+  </div>
+</div>
+
+<div class="section" id="about-section">
+  <h2>👾 About</h2>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>Who is GadgetonGaming?</h3>
+      <p>Welcome to GadgetonGaming — your go-to channel for gaming content, gadget reviews, and everything in between. Tune in for regular uploads and join a growing community of gamers!</p>
+    </div>
+    <div class="about-card">
+      <h3>What to Expect</h3>
+      <ul>
+        <li>🎮 Gaming videos & playthroughs</li>
+        <li>📦 Gadget & gear reviews</li>
+        <li>🔴 Live stream highlights</li>
+        <li>💡 Tips, tricks & guides</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="links-section">
+  <h2>🔗 Links</h2>
+  <div class="social-links">
+    <a href="https://www.youtube.com/@gadgetongaming" target="_blank" rel="noopener" class="social-link">
+      <svg viewBox="0 0 24 24" fill="#ff0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8z"/><polygon fill="#fff" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+      YouTube
+    </a>
+    <!-- Add your other socials below by copying a link block -->
+    <!-- Example:
+    <a href="https://twitter.com/yourhandle" target="_blank" rel="noopener" class="social-link">
+      🐦 Twitter / X
+    </a>
+    -->
+  </div>
+  <p style="color: var(--muted); font-size: 0.85rem; margin-top: 20px;">
+    💡 <em>To add more social links, edit the HTML in the <code>#links-section</code> and uncomment or add new <code>.social-link</code> anchors.</em>
+  </p>
+</div>
+
+<footer>
+  <p>© 2026 <a href="https://www.youtube.com/@gadgetongaming" target="_blank">GadgetonGaming</a> — All rights reserved.</p>
+</footer>
+
+<script>
+  // ── Smooth scroll ──────────────────────────────────────────────────────────
+  function scrollTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // ── YouTube Data API ───────────────────────────────────────────────────────
+  // 🔑 Replace with your own YouTube Data API v3 key (free from Google Cloud Console)
+  const API_KEY = 'YOUR_YOUTUBE_API_KEY';
+  const CHANNEL_HANDLE = '@gadgetongaming';
+  const CHANNEL_ID_FALLBACK = ''; // Paste channel ID here as a fallback
+
+  function fmtNum(n) {
+    n = parseInt(n);
+    if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + 'M';
+    if (n >= 1_000) return (n / 1_000).toFixed(1) + 'K';
+    return n.toLocaleString();
+  }
+
+  function timeAgo(dateStr) {
+    const diff = (Date.now() - new Date(dateStr)) / 1000;
+    if (diff < 3600) return Math.floor(diff / 60) + ' minutes ago';
+    if (diff < 86400) return Math.floor(diff / 3600) + ' hours ago';
+    if (diff < 2592000) return Math.floor(diff / 86400) + ' days ago';
+    if (diff < 31536000) return Math.floor(diff / 2592000) + ' months ago';
+    return Math.floor(diff / 31536000) + ' years ago';
+  }
+
+  async function loadChannel() {
+    if (API_KEY === 'YOUR_YOUTUBE_API_KEY') {
+      showFallbackVideos();
+      document.getElementById('sub-count').textContent = '—';
+      document.getElementById('video-count').textContent = '—';
+      document.getElementById('view-count').textContent = '—';
+      return;
+    }
+
+    try {
+      // Get channel info
+      const chRes = await fetch(
+        `https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&forHandle=gadgetongaming&key=${API_KEY}`
+      );
+      const chData = await chRes.json();
+      const ch = chData.items?.[0];
+      if (!ch) throw new Error('Channel not found');
+
+      const stats = ch.statistics;
+      document.getElementById('sub-count').textContent = fmtNum(stats.subscriberCount);
+      document.getElementById('video-count').textContent = fmtNum(stats.videoCount);
+      document.getElementById('view-count').textContent = fmtNum(stats.viewCount);
+
+      // Get uploads playlist
+      const uploadsId = ch.contentDetails.relatedPlaylists.uploads;
+      const plRes = await fetch(
+        `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${uploadsId}&maxResults=12&key=${API_KEY}`
+      );
+      const plData = await plRes.json();
+      const items = plData.items || [];
+
+      renderVideos(items.map(i => ({
+        id: i.snippet.resourceId.videoId,
+        title: i.snippet.title,
+        thumb: i.snippet.thumbnails?.high?.url || i.snippet.thumbnails?.medium?.url,
+        published: i.snippet.publishedAt
+      })));
+
+    } catch (err) {
+      console.error(err);
+      showFallbackVideos();
+    }
+  }
+
+  function renderVideos(videos) {
+    const grid = document.getElementById('video-grid');
+    if (!videos.length) {
+      grid.innerHTML = '<div class="loading">No videos found.</div>';
+      return;
+    }
+    grid.innerHTML = videos.map(v => `
+      <a class="video-card" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
+        <div class="thumb-wrap">
+          <img src="${v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}" alt="${v.title}" loading="lazy"/>
+          <div class="play-icon">
+            <svg viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg">
+              <path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2 0 34 0 34 0S12.8 0 7.5 1.7A8.5 8.5 0 0 0 1.5 7.7C0 13 0 24 0 24s0 11 1.5 16.3a8.5 8.5 0 0 0 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.7a8.5 8.5 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#ff0000"/>
+              <path d="M27 34l18-10-18-10v20z" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>${v.title}</h3>
+          <div class="video-meta">${v.published ? timeAgo(v.published) : ''}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  // Fallback — hardcoded placeholder cards when no API key is set
+  function showFallbackVideos() {
+    const grid = document.getElementById('video-grid');
+    grid.innerHTML = `
+      <div style="grid-column:1/-1; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:28px; text-align:center; color:var(--muted);">
+        <div style="font-size:2rem;margin-bottom:12px;">🔑</div>
+        <p style="font-weight:600;color:var(--text);margin-bottom:8px;">Add your YouTube API Key to load videos</p>
+        <p style="font-size:0.85rem;line-height:1.6;">
+          Get a free key at <a href="https://console.cloud.google.com/" target="_blank" style="color:#ff0000;">Google Cloud Console</a>,
+          enable the <strong>YouTube Data API v3</strong>, then replace
+          <code style="background:#111;padding:2px 6px;border-radius:4px;">YOUR_YOUTUBE_API_KEY</code>
+          in the script below.
+        </p>
+      </div>
+    `;
+  }
+
+  loadChannel();
+</script>
+</body>
+</html>
